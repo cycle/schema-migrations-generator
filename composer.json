@@ -26,7 +26,7 @@
         "buggregator/trap": "^1.20",
         "cycle/annotated": "^4.7",
         "cycle/orm": "^2.19",
-        "cycle/testing": "^0.1.2",
+        "cycle/testing": "^1.0",
         "llm/skills": "^1.20",
         "mockery/mockery": "^1.6",
         "roxblnfk/unpoly": "^1.8",
@@ -59,7 +59,7 @@
     "scripts": {
         "cs:diff": "php-cs-fixer fix --dry-run -v --diff --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
         "cs:fix": "php-cs-fixer fix -v --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
-        "db:down": "docker compose -f vendor/cycle/testing/resources/docker/compose.yaml down -v",
+        "db:down": "docker compose -f vendor/cycle/testing/resources/docker/compose.yaml --profile \"*\" down -v",
         "db:up": "docker compose -f vendor/cycle/testing/resources/docker/compose.yaml up -d --wait",
         "infect": [
             "Composer\\Config::disableProcessTimeout",
@@ -77,6 +77,10 @@
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "test": "testo",
+        "test:mariadb": [
+            "@putenv DB_DRIVERS=mariadb",
+            "testo --suite=Feature/MariaDB"
+        ],
         "test:mysql": "testo --suite=Feature/MySQL",
         "test:postgres": "testo --suite=Feature/Postgres",
         "test:sqlite": "testo --suite=Feature/SQLite",
