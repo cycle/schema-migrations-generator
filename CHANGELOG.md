@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.1](https://github.com/cycle/schema-migrations-generator/compare/2.4.0...2.4.1) (2026-12-25)
+
+
+### Dependencies
+
+* raise cycle/testing to ^1.0, which adds MariaDB ([f9a50ca](https://github.com/cycle/schema-migrations-generator/commit/f9a50ca499fc86ced6c1aede43fa36bdd04bf769))
+
 ## [2.4.0](https://github.com/cycle/schema-migrations-generator/compare/2.3.0...2.4.0) (2026-11-21)
 
 
