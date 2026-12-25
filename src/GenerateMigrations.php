@@ -55,6 +55,7 @@ class GenerateMigrations implements GeneratorInterface
     }
 
     /**
+     * @param non-empty-string $database
      * @param AbstractTable[] $tables
      *
      * @return array [string, FileDeclaration]
