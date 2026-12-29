@@ -23,6 +23,7 @@ use Cycle\Schema\Generator\Migrations\Changes\Collector;
  */
 final class ChangesCountNameGenerator implements NameGeneratorInterface
 {
+    #[\Override]
     public function generate(Atomizer $atomizer): string
     {
         $collector = new Collector();
