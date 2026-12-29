@@ -1,12 +1,22 @@
 {
     "name": "cycle/schema-migrations-generator",
     "type": "library",
-    "license": "MIT",
     "description": "Cycle ORM Migration generation",
+    "keywords": [
+        "cycle-orm",
+        "orm",
+        "database",
+        "migrations",
+        "database-migrations",
+        "migration-generator",
+        "schema"
+    ],
+    "homepage": "https://cycle-orm.dev",
+    "license": "MIT",
     "support": {
         "issues": "https://github.com/cycle/schema-migrations-generator/issues",
         "source": "https://github.com/cycle/schema-migrations-generator",
-        "docs": "https://cycle-orm.dev/docs",
+        "docs": "https://cycle-orm.dev/docs/database-migrations/current/en",
         "chat": "https://discord.gg/spiralphp"
     },
     "funding": [
