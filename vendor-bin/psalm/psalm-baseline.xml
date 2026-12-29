@@ -1,45 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.11.0@9e0d0f88bc0a4233357a9aeb4b32da060644e196">
-  <file src="src/Changes/Collector.php">
-    <MixedArrayAccess>
-      <code><![CDATA[$column[0]]]></code>
-      <code><![CDATA[$fk[0]]]></code>
-      <code><![CDATA[$index[0]]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$column]]></code>
-      <code><![CDATA[$fk]]></code>
-      <code><![CDATA[$index]]></code>
-    </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[getName]]></code>
-      <code><![CDATA[getName]]></code>
-      <code><![CDATA[getName]]></code>
-    </MixedMethodCall>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[$result]]></code>
-      <code><![CDATA[array<array{ChangeType, non-empty-string}>]]></code>
-    </MixedReturnTypeCoercion>
-  </file>
-  <file src="src/ChangesCountNameGenerator.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function generate(Atomizer $atomizer): string]]></code>
-    </MissingOverrideAttribute>
-  </file>
-  <file src="src/GenerateMigrations.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$database]]></code>
-    </ArgumentTypeCoercion>
-    <MismatchingDocblockReturnType>
-      <code><![CDATA[array]]></code>
-    </MismatchingDocblockReturnType>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function run(Registry $registry): Registry]]></code>
-    </MissingOverrideAttribute>
-    <PossiblyNullArgument>
-      <code><![CDATA[$class]]></code>
-    </PossiblyNullArgument>
-  </file>
+<files psalm-version="7.58.0@efe7d3f0782eee44f492459d9762e5baec21a38b">
   <file src="src/MigrationImage.php">
     <InvalidArgument>
       <code><![CDATA[[$this->database, $this->name]]]></code>
@@ -56,20 +16,5 @@
     <WeakHash>
       <code><![CDATA[md5(microtime(true) . microtime(false))]]></code>
     </WeakHash>
-  </file>
-  <file src="src/NameBasedOnChangesGenerator.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function generate(Atomizer $atomizer): string]]></code>
-    </MissingOverrideAttribute>
-  </file>
-  <file src="src/Strategy/MultipleFilesStrategy.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function generate(string $database, array $tables): array]]></code>
-    </MissingOverrideAttribute>
-  </file>
-  <file src="src/Strategy/SingleFileStrategy.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function generate(string $database, array $tables): array]]></code>
-    </MissingOverrideAttribute>
   </file>
 </files>

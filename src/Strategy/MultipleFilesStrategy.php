@@ -28,6 +28,7 @@ final class MultipleFilesStrategy implements GeneratorStrategyInterface
      *
      * @return array<MigrationImage>
      */
+    #[\Override]
     public function generate(string $database, array $tables): array
     {
         $atomizer = new Atomizer(new Renderer());

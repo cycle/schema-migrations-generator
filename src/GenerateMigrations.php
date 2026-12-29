@@ -33,6 +33,7 @@ class GenerateMigrations implements GeneratorInterface
         $this->strategy = $strategy ?? new SingleFileStrategy($migrationConfig, new NameBasedOnChangesGenerator());
     }
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         $databases = [];
@@ -43,10 +44,13 @@ class GenerateMigrations implements GeneratorInterface
         }
 
         foreach ($databases as $database => $tables) {
-            foreach ($this->strategy->generate($database, $tables) as $image) {
+            /** @psalm-suppress ArgumentTypeCoercion schema-builder types Registry::getDatabase() as string; it returns a database name from the DBAL config */
+            $images = $this->strategy->generate($database, $tables);
+            foreach ($images as $image) {
                 $class = $image->getClass()->getName();
                 $name = \substr($image->buildFileName(), 0, 128);
 
+                /** @psalm-suppress PossiblyNullArgument spiral/reactor types getName() as nullable; MigrationImage names the class in its constructor */
                 $this->repository->registerMigration($name, $class, (string) $image->getFile());
             }
         }
@@ -57,8 +61,6 @@ class GenerateMigrations implements GeneratorInterface
     /**
      * @param non-empty-string $database
      * @param AbstractTable[] $tables
-     *
-     * @return array [string, FileDeclaration]
      *
      * @deprecated since v2.2.0
      */

@@ -26,6 +26,7 @@ final class SingleFileStrategy implements GeneratorStrategyInterface
      *
      * @return array<MigrationImage>
      */
+    #[\Override]
     public function generate(string $database, array $tables): array
     {
         $atomizer = new Atomizer(new Renderer());
