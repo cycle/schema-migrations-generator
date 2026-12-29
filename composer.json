@@ -17,7 +17,7 @@
     ],
     "require": {
         "php": ">=8.2",
-        "cycle/database": "^2.24",
+        "cycle/database": "^2.25",
         "cycle/schema-builder": "^2.13",
         "cycle/migrations": "^4.4"
     },
@@ -82,6 +82,10 @@
             "testo --suite=Feature/MariaDB"
         ],
         "test:mysql": "testo --suite=Feature/MySQL",
+        "test:oracle": [
+            "@putenv DB_DRIVERS=oracle",
+            "testo --suite=Feature/Oracle"
+        ],
         "test:postgres": "testo --suite=Feature/Postgres",
         "test:sqlite": "testo --suite=Feature/SQLite",
         "test:sqlserver": "testo --suite=Feature/SQLServer",
