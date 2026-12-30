@@ -36,7 +36,7 @@
         "buggregator/trap": "^1.20",
         "cycle/annotated": "^4.7",
         "cycle/orm": "^2.19",
-        "cycle/testing": "^1.0",
+        "cycle/testing": "^1.1",
         "llm/skills": "^1.20",
         "mockery/mockery": "^1.6",
         "roxblnfk/unpoly": "^1.8",
@@ -93,6 +93,10 @@
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "test": "testo",
+        "test:firebird": [
+            "@putenv DB_DRIVERS=firebird",
+            "testo --suite=Feature/Firebird"
+        ],
         "test:mariadb": [
             "@putenv DB_DRIVERS=mariadb",
             "testo --suite=Feature/MariaDB"
