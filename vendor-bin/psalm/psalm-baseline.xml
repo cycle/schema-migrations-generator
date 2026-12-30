@@ -7,14 +7,8 @@
     <InvalidNullableReturnType>
       <code><![CDATA[string]]></code>
     </InvalidNullableReturnType>
-    <InvalidOperand>
-      <code><![CDATA[microtime(true)]]></code>
-    </InvalidOperand>
     <NullableReturnStatement>
       <code><![CDATA[$this->database]]></code>
     </NullableReturnStatement>
-    <WeakHash>
-      <code><![CDATA[md5(microtime(true) . microtime(false))]]></code>
-    </WeakHash>
   </file>
 </files>

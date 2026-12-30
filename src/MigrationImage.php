@@ -64,7 +64,7 @@ class MigrationImage
         $className = sprintf(
             'orm_%s_%s',
             $database,
-            md5(microtime(true) . microtime(false)),
+            bin2hex(random_bytes(16)),
         );
         $this->class->setName($className);
 

@@ -6,6 +6,7 @@ namespace Cycle\Schema\Generator\Migrations\Tests\Unit;
 
 use Cycle\Migrations\Config\MigrationConfig;
 use Cycle\Schema\Generator\Migrations\MigrationImage;
+use Cycle\Schema\Generator\Migrations\Tests\Support\FrozenClock;
 use Spiral\Reactor\ClassDeclaration;
 use Spiral\Reactor\FileDeclaration;
 use Testo\Assert;
@@ -13,6 +14,8 @@ use Testo\Data\DataProvider;
 use Testo\Lifecycle\BeforeClass;
 use Testo\Lifecycle\BeforeTest;
 use Testo\Test;
+
+require_once __DIR__ . '/../Support/frozen-clock.php';
 
 #[Test]
 final class MigrationImageTest
@@ -75,6 +78,26 @@ final class MigrationImageTest
 
         $constValue = $this->migrationImage->getClass()->getConstant('DATABASE')->getValue();
         Assert::equals($constValue, $database, 'DATABASE constant changed in the class declaration');
+    }
+
+    public function imagesCreatedInTheSameMicrosecondGetDistinctClassNames(): void
+    {
+        FrozenClock::$frozen = true;
+        try {
+            $first = new MigrationImage(self::$defaultMigrationConfig, 'db');
+            $second = new MigrationImage(self::$defaultMigrationConfig, 'db');
+        } finally {
+            FrozenClock::$frozen = false;
+        }
+
+        Assert::notSame($first->getClass()->getName(), $second->getClass()->getName());
+    }
+
+    public function classNameEndsWithA32HexSuffix(): void
+    {
+        $image = new MigrationImage(self::$defaultMigrationConfig, 'db');
+
+        Assert::string($image->getClass()->getName())->matchesRegex('/^OrmDb[0-9a-f]{32}$/i');
     }
 
     public function testGetMigrationConfig(): void

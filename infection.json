@@ -11,16 +11,7 @@
     "testFramework": "testo",
     "tmpDir": "runtime",
     "mutators": {
-        "@default": true,
-        "Concat": {
-            "ignore": ["Cycle\\Schema\\Generator\\Migrations\\MigrationImage::setDatabase"]
-        },
-        "ConcatOperandRemoval": {
-            "ignore": ["Cycle\\Schema\\Generator\\Migrations\\MigrationImage::setDatabase"]
-        },
-        "FalseValue": {
-            "ignore": ["Cycle\\Schema\\Generator\\Migrations\\MigrationImage::setDatabase"]
-        }
+        "@default": true
     },
     "logs": {
         "stryker": {
